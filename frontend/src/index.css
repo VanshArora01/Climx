@@ -1,0 +1,412 @@
+@import "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@400;600;700&display=swap";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 7%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 5%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 12%;
+    --input: 0 0% 12%;
+    --ring: 0 0% 100%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 2%;
+    --sidebar-foreground: 0 0% 70%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 10%;
+    --sidebar-ring: 0 0% 100%;
+
+    /* Custom tokens */
+    --glass: 0 0% 5%;
+    --glass-border: 0 0% 20%;
+    --glow-primary: 0 0% 100%;
+    --glow-secondary: 0 0% 80%;
+    --surface: 0 0% 4%;
+    --success: 142 71% 45%;
+    --warning: 48 96% 53%;
+    --info: 0 0% 100%;
+  }
+}
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+@layer components {
+
+  /* ── Ultra Glass Panels (Shiny & Glossy) ── */
+  .glass-panel {
+    @apply bg-white/[0.03] backdrop-blur-2xl border border-white/[0.08] rounded-2xl;
+    box-shadow:
+      0 4px 24px -1px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  }
+
+  .ultra-glass {
+    @apply bg-white/[0.04] backdrop-blur-[40px] border border-white/[0.12] rounded-3xl relative overflow-hidden;
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.5),
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 20px 0 rgba(255, 255, 255, 0.02);
+  }
+
+  .ultra-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0) 50%,
+        rgba(255, 255, 255, 0.02) 100%);
+    pointer-events: none;
+  }
+
+  .glass-panel-strong {
+    @apply bg-white/[0.06] backdrop-blur-3xl border border-white/[0.1] rounded-2xl;
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* ── Glow Borders & Shiny Effects ── */
+  .glow-border {
+    @apply relative border-white/[0.1];
+    box-shadow: 0 0 25px -5px rgba(255, 255, 255, 0.1),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .shiny-button {
+    @apply relative overflow-hidden transition-all duration-500 bg-white text-black font-black uppercase tracking-widest rounded-xl px-6 h-12 flex items-center justify-center;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+
+  .shiny-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg,
+        transparent,
+        rgba(255, 255, 255, 0.6),
+        transparent);
+    transition: all 0.6s ease;
+  }
+
+  .shiny-button:hover::before {
+    left: 100%;
+  }
+
+  .shiny-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+  }
+
+  /* ── Text Effects ── */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
+  }
+
+  .text-premium-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600;
+  }
+
+  .text-shiny {
+    @apply text-white;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+  }
+
+  /* ── Mesh Background ── */
+  .mesh-bg {
+    position: fixed;
+    inset: 0;
+    background-color: #000;
+    background-image:
+      radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+      radial-gradient(at 50% 0%, hsla(225, 39%, 10%, 1) 0, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(339, 49%, 10%, 1) 0, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(339, 49%, 10%, 1) 0, transparent 50%),
+      radial-gradient(at 50% 100%, hsla(225, 39%, 10%, 1) 0, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(253, 16%, 10%, 1) 0, transparent 50%);
+    filter: blur(100px);
+    opacity: 0.6;
+    z-index: -1;
+  }
+
+  .mesh-blob {
+    @apply absolute rounded-full filter blur-[120px] mix-blend-screen animate-float transition-all duration-1000;
+    opacity: 0.15;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar-active {
+    @apply bg-white text-black;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+  }
+
+  /* ── Wave Background ── */
+  .wave-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% -20%, #1a1a1a 0%, #000 100%);
+  }
+
+  .wave-bg::before,
+  .wave-bg::after {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    opacity: 0.05;
+  }
+
+  .wave-bg::before {
+    background: radial-gradient(ellipse at 30% 50%, #fff 0%, transparent 50%);
+    animation: wave-drift 20s ease-in-out infinite;
+  }
+
+  .wave-bg::after {
+    background: radial-gradient(ellipse at 70% 50%, #666 0%, transparent 50%);
+    animation: wave-drift 25s ease-in-out infinite reverse;
+  }
+
+  /* ── Typography ── */
+  .stat-number {
+    font-family: 'JetBrains Mono', monospace;
+    @apply font-bold tracking-tighter;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+
+  .hero-logo {
+    font-family: 'Unbounded', 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+  }
+
+  /* ── Smooth hover transitions for all interactive elements ── */
+  a,
+  button {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── Ultra Glass card hover effect ── */
+  .glass-card-interactive {
+    @apply ultra-glass transition-all duration-700 cursor-pointer;
+  }
+
+  .glass-card-interactive:hover {
+    @apply border-white/[0.2];
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 30px 100px -12px rgba(0, 0, 0, 0.8),
+      0 0 1px rgba(255, 255, 255, 0.2),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  }
+}
+
+@layer utilities {
+  @keyframes wave-drift {
+
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+      transform: translate(2%, 1%) rotate(1deg);
+    }
+
+    50% {
+      transform: translate(-1%, 2%) rotate(-0.5deg);
+    }
+
+    75% {
+      transform: translate(1%, -1%) rotate(0.5deg);
+    }
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes counter-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.04) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-glow-pulse {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
+
+/* ── Splash Screen ── */
+#climx-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #000;
+  opacity: 1;
+  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+#climx-splash.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#climx-splash-scene {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Mapbox Search Bar Overrides ── */
+.mapboxgl-ctrl-geocoder {
+  @apply !bg-black/60 !backdrop-blur-xl !border !border-white/10 !rounded-xl !shadow-2xl;
+  min-width: 240px !important;
+  max-width: 320px !important;
+}
+
+.mapboxgl-ctrl-geocoder--input {
+  @apply !text-white !font-bold !text-xs;
+  padding: 10px 10px 10px 35px !important;
+}
+
+.mapboxgl-ctrl-geocoder--input::placeholder {
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.mapboxgl-ctrl-geocoder--icon-search {
+  @apply !fill-white/50;
+  top: 10px !important;
+}
+
+.mapboxgl-ctrl-geocoder .suggestions {
+  @apply !bg-black/95 !backdrop-blur-3xl !border !border-white/20 !rounded-xl !mt-2 !overflow-hidden;
+}
+
+.mapboxgl-ctrl-geocoder .suggestions>li>a {
+  @apply !text-white/80 !text-xs !py-3 !px-4 !transition-colors !duration-200;
+}
+
+.mapboxgl-ctrl-geocoder .suggestions>.active>a,
+.mapboxgl-ctrl-geocoder .suggestions>li>a:hover {
+  @apply !bg-white/10 !text-white;
+}
+
+.mapboxgl-ctrl-geocoder--button {
+  @apply !bg-transparent;
+}
+
+.mapboxgl-ctrl-geocoder--icon-close {
+  @apply !fill-white/50;
+}

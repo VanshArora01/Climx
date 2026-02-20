@@ -1,0 +1,25 @@
+# Node Express Backend
+backend/node_modules/
+backend/.env
+backend/server_error.log
+backend/reports/*.pdf
+
+# Vite React Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# IDE and System Files
+.vscode/
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.idea/
+.project
+.settings/

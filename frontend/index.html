@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <title>CLIMX — AI Infrastructure Evaluation & Risk Intelligence</title>
+  <meta name="description"
+    content="Analyze infrastructure risk, run climate simulations, and build resilient cities with AI-powered intelligence." />
+  <meta name="author" content="CLIMX" />
+
+  <meta property="og:title" content="CLIMX — Climate Intelligence Platform" />
+  <meta property="og:description"
+    content="Government-grade climate intelligence. Simulate floods, score risk, and protect infrastructure with AI." />
+  <meta property="og:type" content="website" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CLIMX — Climate Intelligence Platform" />
+  <meta name="twitter:description" content="AI-powered climate risk analysis for resilient cities." />
+
+  <style>
+    #climx-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #000;
+      opacity: 1;
+      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: auto;
+      overflow: hidden;
+    }
+
+    #climx-splash.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #climx-splash-scene {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ═══════════════════════════════════════════════════
+       LOADING SCREEN — Pure HTML, runs before React boots.
+       No React/Three.js interaction whatsoever.
+  ════════════════════════════════════════════════════ -->
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
