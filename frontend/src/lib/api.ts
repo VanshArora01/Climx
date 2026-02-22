@@ -5,6 +5,7 @@ import { mockProjects, statsData, mockSimulationResult } from "./mockData";
 import type { Project, StatsData, SimulationResult } from "./types";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+console.log('[API] Using Base URL:', API_BASE_URL);
 
 export async function getProjects(userEmail?: string): Promise<Project[]> {
   const url = userEmail ? `${API_BASE_URL}/projects?userEmail=${encodeURIComponent(userEmail)}` : `${API_BASE_URL}/projects`;

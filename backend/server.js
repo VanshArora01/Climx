@@ -31,6 +31,7 @@ dbConnector();
 
 // Middleware
 const allowedOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173';
+console.log('[Server] CORS Allowed Origin:', allowedOrigin);
 app.use(cors({
     origin: allowedOrigin,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
