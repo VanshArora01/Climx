@@ -1,7 +1,7 @@
 const { MongoClient } = require('mongodb');
 require('dotenv').config();
 
-const uri = "mongodb://dbsahil:dbsahil099@ac-yiy7fcr-shard-00-01.q66shap.mongodb.net:27017/?ssl=true&authSource=admin";
+const uri = process.env.MONGODB_URI;
 const client = new MongoClient(uri);
 
 async function run() {
